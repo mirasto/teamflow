@@ -5,9 +5,9 @@ import { PrismaService } from '../prisma.service.js';
 
 @Injectable()
 export class ProjectsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
-  getAll() {
+  async getAll() {
     return this.prisma.project.findMany();
   }
 
@@ -35,8 +35,6 @@ export class ProjectsService {
   }
 
   async update(id: string, dto: UpdateProjectDto) {
-    await this.getById(id);
-
     return this.prisma.project.update({
       where: {
         id: id,
@@ -46,8 +44,6 @@ export class ProjectsService {
   }
 
   async delete(id: string) {
-    await this.getById(id);
-
     return this.prisma.project.delete({
       where: {
         id: id,
