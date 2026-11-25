@@ -43,7 +43,7 @@ export class ProjectsController {
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  delete(@Param('id', new ParseUUIDPipe({ version: '4' })) id: string):void {
+  delete(@Param('id', new ParseUUIDPipe({ version: '4' })) id: string) {
     return this.projectsService.delete(id);
   }
 }
