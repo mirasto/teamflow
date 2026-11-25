@@ -35,12 +35,12 @@ export class ProjectsService {
   }
 
   delete(id: string) {
-    const index = this.projects.findIndex((project) => project.id === id);
+    const project = this.projects.findIndex((project) => project.id === id);
 
-    if (index === -1) {
+    if (project === -1) {
       throw new NotFoundException(`Project with ID: ${id} not found`);
     }
 
-    this.projects.splice(index, 1);
+    this.projects.splice(project, 1);
   }
 }
