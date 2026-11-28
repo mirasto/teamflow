@@ -1,7 +1,8 @@
-import { Injectable } from '@nestjs/common';
-import { hash } from 'argon2';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { hash, verify } from 'argon2';
 import { UsersService } from '../users/users.service.js';
-import { RegisterAuthDto } from './dto/create-auth.dto.js';
+import { LoginAuthDto } from './dto/login-auth.dto.js';
+import { RegisterAuthDto } from './dto/register-auth.dto.js';
 
 @Injectable()
 export class AuthService {
@@ -15,5 +16,24 @@ export class AuthService {
       email,
       password: await hash(password),
     });
+  }
+
+  async login(loginAuthDto: LoginAuthDto) {
+    const { email, password } = loginAuthDto;
+    const userCredentials = await this.userService.findUserPasswordByEmail({
+      email: email,
+    });
+
+    if (!userCredentials) {
+      throw new UnauthorizedException('Incorrect email or password');
+    }
+
+    const isPasswordValid = await verify(userCredentials.password, password);
+
+    if (!isPasswordValid) {
+      throw new UnauthorizedException('Incorrect email or password');
+    }
+
+    return {message: 'login successful'}
   }
 }

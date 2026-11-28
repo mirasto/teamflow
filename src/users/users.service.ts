@@ -20,4 +20,17 @@ export class UsersService {
       },
     });
   }
+
+  findUserPasswordByEmail(user: { email: string }) {
+    const { email } = user;
+
+    return this.prisma.user.findUnique({
+      where: {
+        email: email,
+      },
+      select: {
+        password: true,
+      },
+    });
+  }
 }
