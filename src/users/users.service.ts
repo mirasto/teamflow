@@ -21,7 +21,7 @@ export class UsersService {
     });
   }
 
-  findUserPasswordByEmail(user: { email: string }) {
+  findUserByEmail(user: { email: string }) {
     const { email } = user;
 
     return this.prisma.user.findUnique({
@@ -29,6 +29,7 @@ export class UsersService {
         email: email,
       },
       select: {
+        id: true,
         password: true,
       },
     });
